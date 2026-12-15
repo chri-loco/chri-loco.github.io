@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Christian Loconsole · Projects</title>
+    <meta
+      name="description"
+      content="Three open-source projects with measured results: an LLM gateway, a job-search agent over MCP, and a browser game whose enemies are evolved neural networks."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#projects">Skip to the projects</a>
+
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Portfolio</p>
+        <h1>Christian Loconsole</h1>
+        <p class="tagline">I build AI systems, then measure them.</p>
+        <p class="lead">
+          Three open-source projects, from LLM infrastructure to neural networks trained from
+          scratch. Every number on this page comes from a script in the project's repository, its
+          output saved next to the code, its limits written beside it.
+        </p>
+        <nav class="toc" aria-label="Projects">
+          <a href="#llm-gateway"><span>01</span> llm-gateway</a>
+          <a href="#job-radar"><span>02</span> job-radar</a>
+          <a href="#neuro-tanks"><span>03</span> neuro-tanks</a>
+          <a class="out" href="https://github.com/chri-loco">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="projects">
+      <article class="project" id="llm-gateway" aria-labelledby="llm-gateway-title">
+        <div class="wrap">
+          <header class="project-head">
+            <p class="index">01</p>
+            <div>
+              <p class="stack">Python · FastAPI · Redis · Postgres · OpenTelemetry · Rust</p>
+              <h2 id="llm-gateway-title">llm-gateway</h2>
+              <p class="summary">An OpenAI-compatible proxy that sits between apps and LLM providers.</p>
+            </div>
+          </header>
+          <div class="project-body">
+            <div class="text">
+              <p>
+                Every team that ships LLM features rebuilds the same plumbing: caching, retries,
+                provider fallback, cost tracking. The gateway puts it in one place, and apps change
+                only their <code>base_url</code>. An exact and a semantic cache with an LLM
+                verifier, a small-to-large model cascade, a circuit breaker with fallback, virtual
+                keys with budgets, and PII masking with an optional Rust engine.
+              </p>
+              <ul class="metrics">
+                <li>
+                  <strong
+                    data-repo="llm-gateway"
+                    data-quote="72.8% of 63,796 public benchmark prompts served from cache at 4.9% error"
+                    >72.8%</strong
+                  >
+                  <span
+                    >of
+                    <span
+                      data-repo="llm-gateway"
+                      data-quote="72.8% of 63,796 public benchmark prompts served from cache at 4.9% error"
+                      >63,796</span
+                    >
+                    real chatbot prompts served from cache, at
+                    <span
+                      data-repo="llm-gateway"
+                      data-quote="72.8% of 63,796 public benchmark prompts served from cache at 4.9% error"
+                      >4.9%</span
+                    >
+                    error</span
+                  >
+                </li>
+                <li>
+                  <strong
+                    data-repo="llm-gateway"
+                    data-quote="100% availability with the primary model failing 50% of calls"
+                    >100%</strong
+                  >
+                  <span
+                    >availability while the primary model fails
+                    <span
+                      data-repo="llm-gateway"
+                      data-quote="100% availability with the primary model failing 50% of calls"
+                      >50%</span
+                    >
+                    of its calls</span
+                  >
+                </li>
+                <li>
+                  <strong
+                    data-repo="llm-gateway"
+                    data-quote="6.1 ms p50 overhead with every feature on"
+                    >6.1 ms</strong
+                  >
+                  <span>median latency added, with every feature on</span>
+                </li>
+                <li>
+                  <strong
+                    data-repo="llm-gateway"
+                    data-quote="17–21× faster in Rust, byte-identical output"
+                    >17–21×</strong
+                  >
+                  <span>faster PII masking in Rust, byte-identical output</span>
+                </li>
+              </ul>
+              <p class="links">
+                <a href="https://github.com/chri-loco/llm-gateway">Repository</a>
+                <a href="https://github.com/chri-loco/llm-gateway#results">All results and limits</a>
+              </p>
+            </div>
+            <figure class="media">
+              <img
+                src="media/llm-gateway.gif"
+                width="960"
+                height="540"
+                loading="lazy"
+                data-repo="llm-gateway"
+                data-source="docs/media/demo-outage.gif"
+                alt="A Grafana dashboard during a simulated outage: the circuit breaker opens, requests fall back to the smaller model and the error rate stays flat."
+              />
+              <figcaption>
+                Chaos takes the large model down: the circuit breaker opens, traffic falls back to
+                the small one, and the error rate stays at
+                <span
+                  data-repo="llm-gateway"
+                  data-quote="traffic falls back to gpt-oss-20b and the error rate stays at 0%"
+                  >0%</span
+                >.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="job-radar" aria-labelledby="job-radar-title">
+        <div class="wrap">
+          <header class="project-head">
+            <p class="index">02</p>
+            <div>
+              <p class="stack">Python · MCP · LangGraph · llm-gateway</p>
+              <h2 id="job-radar-title">job-radar</h2>
+              <p class="summary">
+                An MCP server over public job boards and an agent that reads and ranks postings
+                against a CV.
+              </p>
+            </div>
+          </header>
+          <div class="project-body">
+            <div class="text">
+              <p>
+                MCP tools over the public Greenhouse, Ashby and Lever boards of
+                <span data-repo="job-radar" data-quote="MCP tools over 74 companies' public boards"
+                  >74</span
+                >
+                companies, usable from Claude Desktop or VS Code. A LangGraph agent turns each
+                posting into a structured record (salary, seniority, remote policy, skills), ranks
+                it against a CV and emails a digest only after a human approves. Posting text is
+                treated as untrusted data: tool allowlists per step, cost and step caps, replayable
+                traces. Every model call goes through llm-gateway.
+              </p>
+              <ul class="metrics">
+                <li>
+                  <strong
+                    data-repo="job-radar"
+                    data-quote="96.6% accurate per field on 50 hand-labelled postings"
+                    >96.6%</strong
+                  >
+                  <span
+                    >accuracy per field on
+                    <span
+                      data-repo="job-radar"
+                      data-quote="96.6% accurate per field on 50 hand-labelled postings"
+                      >50</span
+                    >
+                    hand-labelled postings</span
+                  >
+                </li>
+                <li>
+                  <strong
+                    data-repo="job-radar"
+                    data-quote="nDCG@10 0.898 vs 0.473 for embeddings alone"
+                    >0.898</strong
+                  >
+                  <span
+                    >nDCG@10 ranking against a CV, vs
+                    <span
+                      data-repo="job-radar"
+                      data-quote="nDCG@10 0.898 vs 0.473 for embeddings alone"
+                      >0.473</span
+                    >
+                    for embeddings alone</span
+                  >
+                </li>
+                <li>
+                  <strong
+                    data-repo="job-radar"
+                    data-quote="drops from 43.8% with a naive pipeline to 2.1%"
+                    >2.1%</strong
+                  >
+                  <span
+                    >of
+                    <span
+                      data-repo="job-radar"
+                      data-quote="the share of 48 malicious postings"
+                      >48</span
+                    >
+                    prompt-injection attacks succeed, down from
+                    <span
+                      data-repo="job-radar"
+                      data-quote="drops from 43.8% with a naive pipeline to 2.1%"
+                      >43.8%</span
+                    >
+                    with a naive pipeline</span
+                  >
+                </li>
+                <li>
+                  <strong
+                    data-repo="job-radar"
+                    data-quote="a full agent run from CV to approved email digest costs $0.004"
+                    >$0.004</strong
+                  >
+                  <span>per agent run, from CV to an approved email digest</span>
+                </li>
+              </ul>
+              <p class="limits">
+                Limits: one annotator and
+                <span data-repo="job-radar" data-quote="one annotator and 50 postings">50</span>
+                postings; a rules baseline written after reading the same postings scores
+                <span data-repo="job-radar" data-quote="rules baseline | 94.9% / 96.0%">96.0%</span
+                >.
+              </p>
+              <p class="links">
+                <a href="https://github.com/chri-loco/job-radar">Repository</a>
+                <a href="https://github.com/chri-loco/job-radar#results">All results and limits</a>
+              </p>
+            </div>
+            <figure class="media diagram">
+              <svg
+                viewBox="0 0 584 360"
+                role="img"
+                aria-labelledby="flow-title flow-desc"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <title id="flow-title">How job-radar works</title>
+                <desc id="flow-desc">
+                  Job boards and a CV feed MCP tools; the agent extracts, ranks and drafts a
+                  digest; a human approves before any email is sent; every model call goes through
+                  llm-gateway.
+                </desc>
+                <defs>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M0 0L10 5L0 10z" class="arrowhead" />
+                  </marker>
+                </defs>
+                <g class="node">
+                  <rect x="12" y="28" width="168" height="84" rx="10" />
+                  <text x="96" y="56">Job boards</text>
+                  <text x="96" y="78" class="small">Greenhouse</text>
+                  <text x="96" y="96" class="small">Ashby · Lever</text>
+                </g>
+                <g class="node">
+                  <rect x="12" y="140" width="168" height="56" rx="10" />
+                  <text x="96" y="173">Your CV</text>
+                </g>
+                <g class="node strong">
+                  <rect x="226" y="28" width="150" height="84" rx="10" />
+                  <text x="301" y="56">MCP tools</text>
+                  <text x="301" y="78" class="small">search · list</text>
+                  <text x="301" y="96" class="small">get</text>
+                </g>
+                <g class="node strong">
+                  <rect x="226" y="140" width="150" height="140" rx="10" />
+                  <text x="301" y="166">Agent</text>
+                  <text x="301" y="194" class="small">extract</text>
+                  <text x="301" y="214" class="small">rank</text>
+                  <text x="301" y="234" class="small">draft digest</text>
+                  <text x="301" y="264" class="small dim">caps · trace</text>
+                </g>
+                <g class="node accent">
+                  <rect x="422" y="140" width="150" height="56" rx="10" />
+                  <text x="497" y="164">Human</text>
+                  <text x="497" y="183" class="small">approves</text>
+                </g>
+                <g class="node">
+                  <rect x="422" y="224" width="150" height="56" rx="10" />
+                  <text x="497" y="257">Email digest</text>
+                </g>
+                <g class="node dashed">
+                  <rect x="236" y="308" width="130" height="40" rx="10" />
+                  <text x="301" y="333" class="small">llm-gateway</text>
+                </g>
+                <path d="M180 70H224" class="edge" marker-end="url(#arrow)" />
+                <path d="M180 168H224" class="edge" marker-end="url(#arrow)" />
+                <path d="M301 112V138" class="edge" marker-end="url(#arrow)" />
+                <path d="M376 168H420" class="edge" marker-end="url(#arrow)" />
+                <path d="M497 196V222" class="edge" marker-end="url(#arrow)" />
+                <path d="M301 280V306" class="edge dim" marker-end="url(#arrow)" />
+              </svg>
+              <figcaption>
+                Postings are data, never instructions: nothing leaves the agent without approval.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="neuro-tanks" aria-labelledby="neuro-tanks-title">
+        <div class="wrap">
+          <header class="project-head">
+            <p class="index">03</p>
+            <div>
+              <p class="stack">TypeScript · Canvas · genetic algorithm · no ML libraries</p>
+              <h2 id="neuro-tanks-title">neuro-tanks</h2>
+              <p class="summary">
+                A tank game in the browser whose enemies are neural networks that were evolved, not
+                programmed.
+              </p>
+            </div>
+          </header>
+          <div class="project-body">
+            <div class="text">
+              <p>
+                The enemies are small networks (<span
+                  data-repo="neuro-tanks"
+                  data-quote="Enemies are 33 → 16 → 5 MLPs"
+                  >33 → 16 → 5</span
+                >) whose weights come from a hand-written genetic algorithm: generation after
+                generation, they fought rule bots standing in for the player, on levels of growing
+                difficulty. The simulation is deterministic, so a match replays bit for bit and a
+                training run gives the same weights on Linux and Windows. Friendly fire is always
+                on, and the networks learn to avoid it. No GPU, no paid services.
+              </p>
+              <ul class="metrics">
+                <li>
+                  <strong
+                    data-repo="neuro-tanks"
+                    data-quote="the best evolved network wins 54.2% of 1 800 matches"
+                    >54.2%</strong
+                  >
+                  <span
+                    >wins for the best network on
+                    <span data-repo="neuro-tanks" data-quote="On 9 test arenas they never saw"
+                      >9</span
+                    >
+                    arenas it never saw (<span
+                      data-repo="neuro-tanks"
+                      data-quote="the best evolved network wins 54.2% of 1 800 matches"
+                      >1&nbsp;800</span
+                    >
+                    matches)</span
+                  >
+                </li>
+                <li>
+                  <strong
+                    data-repo="neuro-tanks"
+                    data-quote="below the 59.5% of the best hand-written bot"
+                    >59.5%</strong
+                  >
+                  <span>for the best hand-written bot in the same seat</span>
+                </li>
+                <li>
+                  <strong
+                    data-repo="neuro-tanks"
+                    data-quote="far above the 5.7% of random actions"
+                    >5.7%</strong
+                  >
+                  <span>for random actions</span>
+                </li>
+              </ul>
+              <p class="limits">
+                The networks do not beat the best hand-written bot yet; the README says so, with
+                confidence intervals, three training seeds and ablations.
+              </p>
+              <p class="links">
+                <a class="primary" href="https://chri-loco.github.io/neuro-tanks/">Play it</a>
+                <a href="https://chri-loco.github.io/neuro-tanks/?demo=3">Watch it play itself</a>
+                <a href="https://github.com/chri-loco/neuro-tanks">Repository</a>
+                <a href="https://github.com/chri-loco/neuro-tanks#results">All results and limits</a>
+              </p>
+            </div>
+            <figure class="media">
+              <img
+                src="media/neuro-tanks.gif"
+                width="480"
+                height="320"
+                loading="lazy"
+                data-repo="neuro-tanks"
+                data-source="docs/media/demo.gif"
+                alt="A top-down arena: an amber tank driven by a rule bot fights two magenta tanks driven by evolved networks, which win."
+              />
+              <figcaption>
+                A rule bot in the player's seat against two evolved networks on the hardest
+                setting. Recorded from the real game in a headless browser.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <section class="method" aria-labelledby="method-title">
+      <div class="wrap">
+        <h2 id="method-title">How I work</h2>
+        <p class="lead">The same method in all three repositories.</p>
+        <ul class="principles">
+          <li>
+            <h3>Numbers come from scripts</h3>
+            <p>
+              Every metric is produced by a re-runnable script and saved as JSON in
+              <code>evals/results/</code>, next to the code that produced it.
+            </p>
+          </li>
+          <li>
+            <h3>Limits are stated</h3>
+            <p>
+              Sample sizes, baselines that come close, and what was tuned on the evaluation data
+              are written beside the numbers, not hidden.
+            </p>
+          </li>
+          <li>
+            <h3>Decisions are written down</h3>
+            <p>
+              A design-decisions log gives the trade-off of every choice, with a section on what
+              didn't work and why.
+            </p>
+          </li>
+          <li>
+            <h3>Milestones a person can check</h3>
+            <p>
+              Each milestone ends with an acceptance checklist anyone can run without reading the
+              code (<code>docs/uat/</code>), and tests in CI.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p>
+          This page checks itself: a scheduled job re-reads each repository's README and fails if a
+          number quoted here no longer matches.
+          <a href="https://github.com/chri-loco/chri-loco.github.io">Source</a>
+        </p>
+        <p><a href="https://github.com/chri-loco">github.com/chri-loco</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

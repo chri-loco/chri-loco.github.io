@@ -79,10 +79,15 @@ test('a page without quotes fails', async () => {
 test('the real page quotes every number it shows', async () => {
   const html = await readFile(new URL('../site/index.html', import.meta.url), 'utf8');
   const found = claims(html);
-  assert.ok(found.length >= 20, `only ${found.length} claims`);
+  assert.ok(found.length > 0, 'no claims');
+  // Every project card names its repository, and every number in it is quoted.
+  const cards = [...html.matchAll(/<article class="card" id="([\w.-]+)"/g)].map((m) => m[1]);
+  assert.ok(cards.length > 0, 'no project cards');
   for (const { repo, quote, text } of found) {
-    assert.ok(['llm-gateway', 'job-radar', 'neuro-tanks'].includes(repo), repo);
+    assert.ok(cards.includes(repo), `${repo} has no card`);
     assert.ok(quote.includes(text), `${text} not in ${quote}`);
   }
-  assert.equal(media(html).length, 2);
+  for (const { repo } of media(html)) {
+    assert.ok(cards.includes(repo), `${repo} has no card`);
+  }
 });

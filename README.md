@@ -2,7 +2,8 @@
 
 Portfolio page: https://chri-loco.github.io/
 
-One static page (`site/`, plain HTML and CSS, no framework, no build) presenting three projects:
+One static page (`site/`, plain HTML and CSS, no framework, no build): a short introduction with
+a portrait, a grid of project cards, and the method shared by every project. The projects today:
 
 | Project | What it is |
 | --- | --- |
@@ -29,6 +30,12 @@ node --test tests/                  # unit tests of the check (Node 26, no depen
 node scripts/check.mjs              # check against the live repositories
 node scripts/check.mjs --offline    # skip the link check
 ```
+
+To add a project: copy an `<article class="card" id="<repo>">` in `site/index.html`, set its
+`id` to the repository name, put its media in `site/media/` (with `data-repo` and `data-source`
+when copied from the repository) and wrap every number in an element with `data-repo` and
+`data-quote` set to the README phrase it comes from. The tests check that every quoted number and
+every copied file belongs to a card.
 
 To update a number: change it in the project's README first, then copy the new phrase into
 `data-quote` and the number into the element. To update a GIF: copy the file from the project's

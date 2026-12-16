@@ -1,13 +1,29 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
 
-import { DODGES, pickSpot, START, step } from '../site/egg.js';
+// egg.js is a classic browser script: run it in a sandbox without `document` and take its object.
+const sandbox = {};
+runInNewContext(
+  `${readFileSync(new URL('../site/egg.js', import.meta.url), 'utf8')}\nglobalThis.egg = DontClick;`,
+  sandbox,
+);
+const { DODGES, pickSpot, START, step } = sandbox.egg;
+
+/**
+ * Copy a value made in the sandbox into a plain object of this realm, for strict comparisons.
+ *
+ * @param {unknown} value - The value.
+ * @returns {unknown} The copy.
+ */
+const plain = (value) => JSON.parse(JSON.stringify(value));
 
 /**
  * Feed events in order.
  *
- * @param {import('../site/egg.js').Event[]} events - The events.
- * @param {import('../site/egg.js').State} [from] - Starting state.
+ * @param {string[]} events - The events.
+ * @param {object} [from] - Starting state.
  * @returns {{ state: object, actions: (string | null)[] }} Final state and every action.
  */
 function run(events, from = START) {
@@ -65,7 +81,7 @@ test('pickSpot stays inside the viewport and away from the points to avoid', () 
 });
 
 test('pickSpot falls back to the farthest try when nothing is far enough', () => {
-  const tiny = pickSpot(() => 0.5, { width: 100, height: 60 }, { width: 80, height: 40 }, [{ x: 50, y: 30 }]);
+  const tiny = plain(pickSpot(() => 0.5, { width: 100, height: 60 }, { width: 80, height: 40 }, [{ x: 50, y: 30 }]));
   assert.deepEqual(tiny, { left: 16, top: 16 });
   const sequence = [0, 0, 0.99, 0.99];
   let i = 0;

@@ -38,8 +38,8 @@
           </p>
           <nav class="toc" aria-label="Sections">
             <a href="#projects">Projects</a>
-            <a href="#method">How I work</a>
             <a class="out" href="https://github.com/chri-loco">GitHub ↗</a>
+            <button type="button" id="dont-click" class="dont-click">Don't click</button>
           </nav>
         </div>
       </div>
@@ -269,43 +269,6 @@
       </section>
     </main>
 
-    <section class="method" id="method" aria-labelledby="method-title">
-      <div class="wrap">
-        <h2 id="method-title">How I work</h2>
-        <p class="lead">The same method in every project.</p>
-        <ul class="principles">
-          <li>
-            <h3>Numbers come from scripts</h3>
-            <p>
-              Every metric is produced by a re-runnable script and saved as JSON in the
-              repository, next to the code that produced it.
-            </p>
-          </li>
-          <li>
-            <h3>Limits are stated</h3>
-            <p>
-              Sample sizes, baselines that come close, and what was tuned on the evaluation data
-              are written beside the numbers, not hidden.
-            </p>
-          </li>
-          <li>
-            <h3>Decisions are written down</h3>
-            <p>
-              A design-decisions log gives the trade-off of every choice, with a section on what
-              didn't work and why.
-            </p>
-          </li>
-          <li>
-            <h3>Milestones a person can check</h3>
-            <p>
-              Each milestone ends with an acceptance checklist anyone can run without reading the
-              code, and tests in CI.
-            </p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
     <footer class="footer">
       <div class="wrap">
         <p>
@@ -316,5 +279,36 @@
         <p><a href="https://github.com/chri-loco">github.com/chri-loco</a></p>
       </div>
     </footer>
+
+    <dialog id="egg-sure" class="egg-dialog" aria-labelledby="egg-sure-title">
+      <form method="dialog">
+        <p id="egg-sure-title" class="egg-question">Are you sure?</p>
+        <div class="egg-answers">
+          <button value="no" autofocus>No</button>
+          <button value="yes" class="danger">Yes</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="egg-really-sure" class="egg-dialog" aria-labelledby="egg-really-sure-title">
+      <form method="dialog">
+        <p id="egg-really-sure-title" class="egg-question">Are you REALLY SURE?</p>
+        <p class="egg-warning">This operation is not reversible.</p>
+        <div class="egg-answers">
+          <button value="no" autofocus>No</button>
+          <button value="yes" class="danger">Yes</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="egg-simulation" class="egg-simulation" role="alertdialog" aria-labelledby="egg-truth" hidden>
+      <canvas id="egg-binary" aria-hidden="true"></canvas>
+      <div class="egg-truth-box">
+        <p id="egg-truth" class="egg-truth">Everything is a lie.<br />We live in a simulation.</p>
+        <button type="button" id="egg-ok">OK</button>
+      </div>
+    </div>
+
+    <script type="module" src="egg.js"></script>
   </body>
 </html>

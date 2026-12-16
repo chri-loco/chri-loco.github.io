@@ -3,7 +3,8 @@
 Portfolio page: https://chri-loco.github.io/
 
 One static page (`site/`, plain HTML and CSS, no framework, no build): a short introduction with
-a portrait, a grid of project cards, and the method shared by every project. The projects today:
+a portrait, a grid of project cards, and a button you should not click (`site/egg.js`, its
+logic tested in `tests/egg.test.mjs`). The projects today:
 
 | Project | What it is |
 | --- | --- |
@@ -26,7 +27,7 @@ The workflow (`.github/workflows/pages.yml`) runs the check's unit tests and the
 every push and every Monday, and deploys `site/` to GitHub Pages only when both pass.
 
 ```bash
-node --test tests/                  # unit tests of the check (Node 26, no dependencies)
+node --test tests/                  # unit tests (Node 26, no dependencies)
 node scripts/check.mjs              # check against the live repositories
 node scripts/check.mjs --offline    # skip the link check
 ```

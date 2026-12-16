@@ -183,6 +183,39 @@ async function get(url) {
 }
 
 /**
+ * HTTP status of a URL, retried while the answer looks temporary (a network error, 429 or 5xx),
+ * so a passing hiccup on github.com does not block a deploy.
+ *
+ * @param {(url: string) => Promise<number>} fetchStatus - One attempt; may throw.
+ * @param {string} url - The URL.
+ * @param {number} [tries] - Attempts in all.
+ * @param {(ms: number) => Promise<void>} [wait] - Pause between attempts (1 s, then 2 s, ...).
+ * @returns {Promise<number>} The last status, 0 when every attempt threw.
+ */
+export async function statusWithRetry(
+  fetchStatus,
+  url,
+  tries = 3,
+  wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+) {
+  let status = 0;
+  for (let attempt = 1; attempt <= tries; attempt++) {
+    try {
+      status = await fetchStatus(url);
+    } catch {
+      status = 0;
+    }
+    if (status !== 0 && status !== 429 && status < 500) {
+      return status;
+    }
+    if (attempt < tries) {
+      await wait(1000 * attempt);
+    }
+  }
+  return status;
+}
+
+/**
  * Run the check on `site/index.html`.
  *
  * @param {string[]} argv - Command-line arguments (`--offline` skips the link check).
@@ -197,7 +230,7 @@ export async function main(argv, root) {
     localFile: async (src) => new Uint8Array(await readFile(join(root, 'site', src))),
     status: argv.includes('--offline')
       ? null
-      : async (url) => (await fetch(url, { redirect: 'follow' })).status,
+      : (url) => statusWithRetry(async (u) => (await fetch(u, { redirect: 'follow' })).status, url),
   });
   for (const problem of problems) {
     console.error(`✗ ${problem}`);

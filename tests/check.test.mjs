@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 
-import { check, claims, links, media, normalise, rawUrl, sha256 } from '../scripts/check.mjs';
+import { check, claims, links, media, normalise, rawUrl, sha256, statusWithRetry } from '../scripts/check.mjs';
 
 const PAGE = `
 <p><strong data-repo="alpha" data-quote="wins 54.2% of 1 800 matches">54.2%</strong>
@@ -90,4 +90,27 @@ test('the real page quotes every number it shows', async () => {
   for (const { repo } of media(html)) {
     assert.ok(cards.includes(repo), `${repo} has no card`);
   }
+});
+
+test('a temporary failure is retried, a real answer is not', async () => {
+  const waits = [];
+  const wait = async (ms) => {
+    waits.push(ms);
+  };
+  const answers = (list) => {
+    let i = 0;
+    return async () => {
+      const next = list[i++];
+      if (next instanceof Error) {
+        throw next;
+      }
+      return next;
+    };
+  };
+  assert.equal(await statusWithRetry(answers([504, new Error('reset'), 200]), 'u', 3, wait), 200);
+  assert.deepEqual(waits, [1000, 2000]);
+  assert.equal(await statusWithRetry(answers([404]), 'u', 3, wait), 404);
+  assert.equal(await statusWithRetry(answers([429, 503, 502]), 'u', 3, wait), 502);
+  assert.equal(await statusWithRetry(answers([new Error('x'), new Error('y')]), 'u', 2, wait), 0);
+  assert.equal(await statusWithRetry(answers([301]), 'u', 1, wait), 301);
 });
